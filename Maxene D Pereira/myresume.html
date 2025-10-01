@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>My Resume</title>
+  
+  <style>
+    :root{
+      --bg:#F0F0F0;
+      --card:#D9E9CF;
+      --muted:#6b7280;
+      --maxw:1100px;
+      --radius:12px;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%;}
+    body{
+      margin:0;
+      font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background:linear-gradient(180deg,var(--bg),#eef4fb);
+      color:#0f172a;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.5;
+      padding-bottom:4rem;
+    }
+
+    .container{
+      max-width:var(--maxw);
+      margin:0 auto;
+      padding:1.25rem;
+    }
+
+    
+    header.hero{
+      background:#96A78D;
+      color:#fff;
+      border-radius:var(--radius);
+      padding:2.25rem 1.5rem;
+      display:flex;
+      gap:1.25rem;
+      align-items:center;
+      box-shadow:0 6px 20px rgba(6,24,63,0.12);
+    }
+    .hero .avatar{
+      width:96px;height:96px;border-radius:12px;flex:0 0 96px;
+      background:linear-gradient(180deg,rgba(255,255,255,0.15),rgba(255,255,255,0.05));
+      display:flex;align-items:center;justify-content:center;font-weight:700;font-size:28px;
+      margin-left: 50px;
+    }
+    .hero .meta h1{margin:0;font-size:1.6rem;letter-spacing:-0.3px; margin-left: 50px;}
+    .hero .meta p{margin:0.25rem 0 0;font-size:0.95rem;color:rgba(255,255,255,0.92); margin-left: 50px;}
+
+    
+    nav.sticky-nav{
+      margin-top:1rem;
+      position:sticky;
+      top:0; /* sticks to top of viewport */
+      z-index:50;
+      background:#B6CEB4;
+      border-radius:10px;
+      box-shadow:0 6px 18px rgba(11,27,44,0.06);
+      padding:0.5rem;
+      ;
+    }
+    .nav-inner{display:flex;gap:0.5rem;align-items:center;justify-content:center;}
+    .nav-inner a{display:inline-block;padding:0.55rem 0.95rem;border-radius:8px;text-decoration:none;color:var(--muted);font-weight:600}
+    .nav-inner a:hover, .nav-inner a:focus{background:rgba(7,104,159,0.06);color:var(--accent)}
+
+    
+    .nav-inner a:where(:not(.active)){}
+
+    /* Main layout */
+    main{display:grid;grid-template-columns:1fr;gap:1rem;margin-top:1rem}
+    section.card{
+      background:var(--card);
+      border-radius:12px;padding:1.25rem;box-shadow:0 6px 16px rgba(11,27,44,0.04);
+    }
+
+    /* Resume layout specifics */
+    .resume-grid{display:grid;grid-template-columns:1fr;gap:1rem}
+    .two-col{display:grid;grid-template-columns:1fr 320px;gap:1rem}
+    .job{margin-bottom:0.8rem}
+    .skills{display:flex;flex-wrap:wrap;gap:0.5rem}
+    .chip{padding:0.35rem 0.6rem;border-radius:999px;background:#f1f5f9;font-size:0.85rem}
+
+    /* Projects */
+    .projects{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem}
+    .project{padding:0.85rem;border-radius:10px;background:linear-gradient(180deg,#fff,#fbfdff);border:1px solid rgba(11,27,44,0.03)}
+
+    /* About */
+    .about p{margin:0 0 0.6rem}
+
+    /* Footer */
+    footer{margin-top:1.25rem;text-align:center;color:var(--muted);font-size:0.9rem}
+
+   
+    :target::before{
+      content:"";display:block;height:72px;margin-top:-72px;visibility:hidden;
+    }
+
+    /* Responsive */
+    @media (max-width:800px){
+      .two-col{grid-template-columns:1fr}
+      .hero{flex-direction:row;gap:1rem}
+      .hero .meta h1{font-size:1.25rem}
+      .hero .meta p{font-size:0.9rem}
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="hero" role="banner">
+      <div class="avatar" aria-hidden="true"> <img src="mypic.jpg" style="width: 150px;  height: 150px; border-radius: 5%;"></div>
+      <div class="meta">
+        <h1>Maxene Duave Pereira</h1>
+        <p> <strong>Email:</strong> maxenepereira@example.com</p>
+        <p> <strong>Phone:</strong> +63 912 345 6789</p>
+        <p> <strong>Address:</strong> Juban, Sorsogon, Bicol, Philippines</p>
+      </div>
+    </header>
+
+    <!-- Sticky navigation -->
+    <nav class="sticky-nav" aria-label="Primary">
+      <div class="nav-inner">
+        <a href="#home">Home</a>
+        <a href="#resume">Resume</a>
+        <a href="#projects">Projects</a>
+        <a href="#about">About</a>
+      </div>
+    </nav>
+
+    <main>
+      <section id="home" class="card" aria-labelledby="home-heading">
+        <h2 id="home-heading">Home</h2>
+        <p>Welcome! I'm Maxene — a student learning frontend development. I enjoy turning ideas into simple, usable web interfaces and learning new CSS tricks.</p>
+        <p>Quick links: <strong>Download CV</strong> (placeholder) • Email • GitHub (placeholder)</p>
+      </section>
+
+      <section id="resume" class="card" aria-labelledby="resume-heading">
+        <h2 id="resume-heading">Resume</h2>
+        <div class="resume-grid">
+          <div>
+            <h3>Educational Background:</h3>
+            <div class="job">
+              <strong>College:</strong> — Sorsogon State University<br>
+              <small class="muted">Jan 2025 — Present</small>
+              
+            </div>
+            <div class="job">
+              <strong>Senior Highschool:</strong> — (STEM Strand) Casiguran Technical Vocational Highschool<br>
+              <small class="muted">2021 — 2023</small>
+              
+            </div>
+
+            <h3>Course Subjects</h3>
+            <p><strong>First Year:</strong> <br>
+            -Introduction to Computing<br>
+            -Computer Programming 1<br> 
+            -Computer Programming 2<br>
+            -Discrete Mathematics<br>   
+            -Environmental Science<br>
+            -BAsic Calculus<br>
+            </p>
+            <p><strong>2nd Year:</strong> <br>
+            -Data Structures and Algorithms<br>
+            -Web Development 1<br>  
+            -Object-Oriented Programming<br>
+            -Platform Tecnologies<br>
+            -Contemporary World<br>
+            </p>
+          </div>
+
+          <aside>
+            <h3>Contact</h3>
+            <p>Email: <a href="mailto:maxene@example.com">maxene@example.com</a><br>
+            Phone: +63 912 345 6789</p>
+
+            <h3>Skills</h3>
+            <div class="skills">
+              <span class="chip">HTML</span>
+              <span class="chip">CSS</span>
+              <span class="chip">Responsive Design</span>
+              <span class="chip">Flexbox</span>
+              <span class="chip">Grid</span>
+            </div>
+
+            <h3>Languages</h3>
+            <div class="skills">
+              <span class="chip">Filipino</span>
+              <span class="chip">English</span>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section id="projects" class="card" aria-labelledby="projects-heading">
+        <h2 id="projects-heading">Projects</h2>
+        <div class="projects">
+          <article class="project">
+            <h4>Musubi Landing Page (class)</h4>
+            <p>Single-page promotional site showing product variants and pricing. Focus on responsive card layout.</p>
+            <p><small>HTML / CSS • Student Project</small></p>
+          </article>
+          <article class="project">
+            <h4>Portfolio Template</h4>
+            <p>A minimal portfolio template to show mockup images and project descriptions. Practiced grid layouts.</p>
+            <p><small>HTML / CSS</small></p>
+          </article>
+          <article class="project">
+            <h4>UI Mockups</h4>
+            <p>Design mockups for NGO event promos, converted to static HTML/CSS pages.</p>
+            <p><small>Design / Implementation</small></p>
+          </article>
+        </div>
+      </section>
+
+      <section id="about" class="card" aria-labelledby="about-heading">
+        <h2 id="about-heading">About</h2>
+        <p>I'm a hands-on learner who loves experimenting with CSS. Outside code, I enjoy sketching and making food with friends.</p>
+        <p>Goals: learn JavaScript basics, deeper CSS animations, and build a full portfolio site by the end of the year.</p>
+      </section>
+
+    </main>
+
+    <footer>
+      <small>Made for class activity.</small>
+    </footer>
+  </div>
+</body>
+</html>
